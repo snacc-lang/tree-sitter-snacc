@@ -1,0 +1,31 @@
+{
+  "grammars": [
+    {
+      "name": "snacc",
+      "camelcase": "Snacc",
+      "scope": "source.snacc",
+      "path": ".",
+      "file-types": [
+        "sn"
+      ],
+      "highlights": "queries/highlights.scm"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "BSL-1.0",
+    "description": "snacc grammar for tree-sitter",
+    "links": {
+      "repository": "https://github.com/snacc-lang/tree-sitter-snacc",
+      "homepage": "https://snacc.bar"
+    }
+  },
+  "bindings": {
+    "c": false,
+    "go": false,
+    "node": false,
+    "python": false,
+    "rust": false,
+    "swift": false
+  }
+}
