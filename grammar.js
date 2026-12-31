@@ -1,4 +1,4 @@
-// The grammar of snacc for editors: `docs/spec/syntax.md` has the one that counts. This one takes a little more, since it also has to live with half a line.
+// The grammar of snacc for editors: `docs/language/syntax.md` has the one that counts. This one takes a little more, since it also has to live with half a line.
 // `snacc run tests` holds both together.
 
 const level = { or: 1, not: 2, compare: 3, range: 4, sum: 5, product: 6, prefix: 7, postfix: 8 }

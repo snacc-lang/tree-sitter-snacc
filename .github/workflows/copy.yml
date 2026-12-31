@@ -1,0 +1,52 @@
+# Takes the grammar over from snacc, makes the parser and tries it on every file of snacc. It runs each night, so that nobody copies by hand.
+name: copy
+
+on:
+  schedule:
+    - cron: '41 3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: copy-${{ github.ref }}
+
+jobs:
+  copy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { repository: snacc-lang/snacc, path: .snacc, persist-credentials: false }
+      - name: tree-sitter
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/tree-sitter.gz" https://github.com/tree-sitter/tree-sitter/releases/download/v0.27.3/tree-sitter-linux-x64.gz
+          echo "7e2749220beb2aa6cfdde777b71539bd6dfbbcaf6ad5ecf5c2fe19eeeabb2c6e  $RUNNER_TEMP/tree-sitter.gz" | sha256sum -c
+          mkdir "$RUNNER_TEMP/bin" && gzip -dc "$RUNNER_TEMP/tree-sitter.gz" > "$RUNNER_TEMP/bin/tree-sitter" && chmod +x "$RUNNER_TEMP/bin/tree-sitter"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - name: The grammar of snacc
+        run: |
+          from=.snacc/editors/tree-sitter
+          rsync -a --delete "$from/queries/" queries/
+          cp "$from/grammar.js" .
+          cp "$from/src/scanner.c" src/
+          tree-sitter generate --js-runtime native
+      - name: It reads all of snacc
+        run: |
+          find .snacc/compiler .snacc/library .snacc/examples -name '*.sn' > "$RUNNER_TEMP/files"
+          test -s "$RUNNER_TEMP/files"
+          tree-sitter parse --quiet --paths "$RUNNER_TEMP/files"
+      - name: Commit what changed
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          git add grammar.js queries src
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'feat: the grammar of today'
+          git push
