@@ -49,9 +49,7 @@ module.exports = grammar({
 
     // Names.
     _small: _ => /_*[a-z][a-z0-9_]*/,
-    name: $ => choice(seq($._small, optional(token.immediate('!'))), $._loud_word),
-    // `use!` is a name, `use` is not.
-    _loud_word: _ => seq(choice(...words), token.immediate('!')),
+    name: $ => $._small,
     capital: _ => /_*[A-Z][A-Za-z0-9]*/,
     blank: _ => '_',
     self: _ => 'self',
@@ -79,9 +77,10 @@ module.exports = grammar({
     _sets: $ => choice(seq(':=', field('value', $._value)), seq(':', field('type', $._type), '=', field('value', $._value))),
     type_definition: $ => prec.right(seq(
       field('name', choice($.name, $.capital)), optional($.type_parameters), ':=', optional('priv'),
-      field('type', choice($.interface, $._type, $.variants)), optional($.members),
+      field('type', choice($.interface, $._type, $.variants)), optional($.claims), optional($.members),
     )),
-    addition: $ => seq(field('type', $._path), optional($.type_parameters), $.members),
+    addition: $ => prec.right(seq(field('type', $._path), optional($.type_parameters), choice($.members, seq($.claims, optional($.members))))),
+    claims: $ => prec.right(seq('is', $.named_type, repeat(seq('+', $.named_type)))),
     _path: $ => seq(repeat(seq(alias($.name, $.module), '.')), choice($.name, seq($.capital, optional(seq('.', $.capital))))),
     type_parameters: $ => seq('(', many($, choice($.type_parameter, $.value_parameter)), ')'),
     type_parameter: $ => seq(field('name', $.capital), optional(seq(':', $.named_type, repeat(seq('+', $.named_type)))), optional(seq('=', field('default', $._type)))),

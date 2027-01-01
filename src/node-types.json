@@ -217,6 +217,10 @@
       "required": true,
       "types": [
         {
+          "type": "claims",
+          "named": true
+        },
+        {
           "type": "members",
           "named": true
         },
@@ -619,6 +623,21 @@
           }
         ]
       }
+    }
+  },
+  {
+    "type": "claims",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "named_type",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -1827,6 +1846,10 @@
       "required": false,
       "types": [
         {
+          "type": "claims",
+          "named": true
+        },
+        {
           "type": "members",
           "named": true
         },
@@ -2090,10 +2113,6 @@
         ]
       }
     }
-  },
-  {
-    "type": "!",
-    "named": false
   },
   {
     "type": "!=",

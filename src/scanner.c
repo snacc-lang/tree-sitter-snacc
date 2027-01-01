@@ -53,7 +53,6 @@ static bool continues(TSLexer *lexer) {
         word[size++] = (char)lexer->lookahead;
         lexer->advance(lexer, false);
     }
-    if (lexer->lookahead == '!') return false;
     word[size] = 0;
     if (!strcmp(word, "else")) return true;
     if (defines(lexer)) return false;
