@@ -42,6 +42,18 @@ module.exports = grammar({
     [$._value, $.parameter, $.tuple_type],
     [$._path, $._value, $.parameter],
     [$.parameter],
+    [$._value, $.binding],
+    [$._value, $._pattern],
+    [$.tuple, $.tuple_pattern, $.tuple_type],
+    [$._path, $._value, $.parameter, $.binding],
+    [$._value, $.literal_pattern, $._type],
+    [$._value, $.parameter, $._pattern, $.tuple_type],
+    [$.parameter, $._pattern],
+    [$._value, $.parameter, $.binding],
+    [$.tuple, $.tuple_pattern],
+    [$._value, $.parameter, $._pattern],
+    [$._path, $._value, $.shape],
+    [$._value, $.shape],
   ],
   rules: {
     file: $ => many($, $._item),
@@ -125,8 +137,9 @@ module.exports = grammar({
     fits: $ => prec.left(level.compare, seq(field('value', $._value), 'is', field('pattern', $._tested))),
     match: $ => prec.left(level.compare, seq(field('value', $._value), 'is', '{', many($, $.match_arm), '}')),
     match_arm: $ => seq(field('pattern', $._tested), optional(seq('and', field('test', $._value))), '=>', field('value', $._result)),
-    // A type with a name looks like a pattern, so only the others are read as types.
-    _tested: $ => choice($._pattern, $.ways, $.reference_type, $.any_type, $.arrow_type),
+    // A type with a name looks like a pattern, and so does a tuple without names, so only the others
+    // are read as types.
+    _tested: $ => choice($._pattern, $.ways, $.reference_type, $.any_type, $.arrow_type, prec.dynamic(-1, $.tuple_type)),
     negative: $ => prec(level.prefix, seq('-', $._value)),
     early: $ => prec(level.prefix, seq('@', $._value)),
     borrow: $ => prec(level.prefix, seq('&', optional('mut'), $._value)),
@@ -143,6 +156,8 @@ module.exports = grammar({
     parameter: $ => choice(
       seq(optional(seq('&', optional('mut'))), $.self),
       seq(field('name', choice($.name, $.self, $.blank)), optional(seq(':', field('type', $._type), optional(seq('=', field('default', $._value)))))),
+      // A closure can take apart what it is given.
+      $.tuple_pattern, $.shape,
     ),
     content: $ => seq('use', $.string),
 

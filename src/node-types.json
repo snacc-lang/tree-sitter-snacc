@@ -820,6 +820,10 @@
             "named": true
           },
           {
+            "type": "tuple_type",
+            "named": true
+          },
+          {
             "type": "ways",
             "named": true
           }
@@ -1224,6 +1228,10 @@
             "named": true
           },
           {
+            "type": "tuple_type",
+            "named": true
+          },
+          {
             "type": "ways",
             "named": true
           }
@@ -1411,6 +1419,14 @@
       "types": [
         {
           "type": "self",
+          "named": true
+        },
+        {
+          "type": "shape",
+          "named": true
+        },
+        {
+          "type": "tuple_pattern",
           "named": true
         }
       ]

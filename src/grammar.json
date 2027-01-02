@@ -2949,6 +2949,14 @@
         {
           "type": "SYMBOL",
           "name": "arrow_type"
+        },
+        {
+          "type": "PREC_DYNAMIC",
+          "value": -1,
+          "content": {
+            "type": "SYMBOL",
+            "name": "tuple_type"
+          }
         }
       ]
     },
@@ -3740,6 +3748,14 @@
               ]
             }
           ]
+        },
+        {
+          "type": "SYMBOL",
+          "name": "tuple_pattern"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "shape"
         }
       ]
     },
@@ -4999,6 +5015,63 @@
     ],
     [
       "parameter"
+    ],
+    [
+      "_value",
+      "binding"
+    ],
+    [
+      "_value",
+      "_pattern"
+    ],
+    [
+      "tuple",
+      "tuple_pattern",
+      "tuple_type"
+    ],
+    [
+      "_path",
+      "_value",
+      "parameter",
+      "binding"
+    ],
+    [
+      "_value",
+      "literal_pattern",
+      "_type"
+    ],
+    [
+      "_value",
+      "parameter",
+      "_pattern",
+      "tuple_type"
+    ],
+    [
+      "parameter",
+      "_pattern"
+    ],
+    [
+      "_value",
+      "parameter",
+      "binding"
+    ],
+    [
+      "tuple",
+      "tuple_pattern"
+    ],
+    [
+      "_value",
+      "parameter",
+      "_pattern"
+    ],
+    [
+      "_path",
+      "_value",
+      "shape"
+    ],
+    [
+      "_value",
+      "shape"
     ]
   ],
   "precedences": [],
